@@ -936,14 +936,15 @@ export const GET: RequestHandler = async () => healthResponse(await checkHealth(
 
 ## CI and repo tooling
 
-comradarr is a Bun web repo with edbfi-ci's Bun web templates:
+comradarr adapts edbfi-ci's Bun web templates.
 - `.pre-commit-config.yaml`: Biome, `biome-migrate`, `check-peers`, the `tests` hook, plus a
   `check` hook (`bun run --bun check`), keeping the vendored-skill exclusions and the `docs-set`
   hook.
-- `.github/workflows/ci.yml`: the required `ci-ok` job installs Python 3.15 with uv before prek
-  and shares one Bun install across prek, Chromium setup, build and smoke. The job guards against
-  `node`, `npm` and `npx` on `PATH`. The separate `audit` runs outside PRs. The weekly run is
-  `4 5 * * 0`.
+- `.github/workflows/ci.yml`: the owner chose to combine the template's parallel checks and smoke
+  jobs in one required `ci-ok` job to share a single Bun install and avoid queuing an aggregate job.
+  It installs Python 3.15 with uv before prek, then sets up Chromium, builds and runs smoke.
+  Failing stubs for `node`, `npm` and `npx` come first on `PATH`. The separate `audit` runs outside
+  PRs. The weekly run is `4 5 * * 0`.
 - `.github/dependabot.yml` covers `github-actions`, `pre-commit` and `bun`, and
   `.github/workflows/biome-migrate.yml` applies Biome migrations and formatter output to
   Dependabot's Biome PRs.
