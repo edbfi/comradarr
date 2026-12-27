@@ -3,7 +3,7 @@
 # re-enables auto-merge on the new head, because this workflow races dependabot-auto-merge.yml.
 # A Biome release can reformat source without any configuration change. The migrate job formats the tracked files
 # its `case` allowlist selects, and the apply job re-validates every changed path against the same allowlist:
-# keep the two lists identical (tools/test_templates.py checks that they agree).
+# keep the two lists identical (shared_ci/tests/test_biome_migrate.py checks that they agree).
 name: Biome migration
 on:
   pull_request:
