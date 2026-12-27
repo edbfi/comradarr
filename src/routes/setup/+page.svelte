@@ -308,7 +308,7 @@ const control = css({
 		<form
 			method="post"
 			novalidate
-			use:enhance={submit}
+			{@attach enhance(submit)}
 			class={css({
 				display: "flex",
 				flexDirection: "column",
@@ -454,7 +454,7 @@ const control = css({
 							class={css({ display: "flex", flexDirection: "column", gap: "xs" })}
 						>
 							{#each RULES as rule (rule.key)}
-								{@const met = rules.met[rule.key]}
+								{const met = $derived(rules.met[rule.key])}
 								<li
 									class={css({
 										display: "flex",
