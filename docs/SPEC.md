@@ -781,7 +781,7 @@ Setup facts for this stack:
 | `bun run --bun smoke` | Playwright e2e: the browser smoke test, the language tests and the startup tests, with a key it generates, never a developer's `.env` or exported key, and a PostgreSQL as `test` gets one; it starts the built server, so `build` comes first, and Chromium comes from `bunx --bun playwright install chromium` |
 | `bun run --bun db:generate` | Drizzle Kit generates a migration from the schema into `drizzle/`, then Biome formats it; the migration is reviewed and committed |
 | `bun run --bun lint` | `biome ci`, read-only; `biome.json` lists the file extensions Biome checks |
-| `prek run --all-files --hook-stage manual` | the prek step in CI's `ci-ok` job |
+| `prek run --all-files --hook-stage manual` | the prek step in CI's `ci-ok` job. Requires prek 0.5.0 or later and `uv` on `PATH` |
 
 ## Project structure
 
